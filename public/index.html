@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student API Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="app-container" style="max-width: 800px; width: 100%;">
+      <header>
+        <h1>Movies API Documentation</h1>
+        <p>Welcome! This is a mock API designed for you to practice fetching data.</p>
+      </header>
+      
+      <main style="display: flex; flex-direction: column; gap: 2rem;">
+        <section class="glass-panel">
+          <h2>Authentication</h2>
+          <p style="margin-bottom: 1rem; color: var(--text-muted);">
+            All API endpoints require authentication using an API key. 
+            You can pass the API key in one of two ways:
+          </p>
+          <ul style="margin-bottom: 1rem; margin-left: 1.5rem; color: #cbd5e1; line-height: 1.6;">
+            <li>As a query parameter: <code>?api_key=YOUR_KEY</code></li>
+            <li>As an HTTP header: <code>x-api-key: YOUR_KEY</code></li>
+          </ul>
+          <div class="raw-response">
+            <h3 style="margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.875rem;">Test Keys available for students:</h3>
+            <pre><code>student-key-123
+student-key-456
+student-key-789</code></pre>
+          </div>
+        </section>
+
+        <section class="glass-panel">
+          <h2>Endpoints</h2>
+          
+          <div style="margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+              <span style="background: #22c55e; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: bold; font-size: 0.875rem;">GET</span>
+              <code style="font-size: 1.1rem; color: #a7f3d0;">/api/movies</code>
+            </div>
+            <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Returns a list of all movies.</p>
+            <p style="color: var(--text-muted); font-size: 0.875rem;">Query Parameters: <code>?year=YYYY</code> (optional)</p>
+          </div>
+
+          <div>
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+              <span style="background: #22c55e; color: white; padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: bold; font-size: 0.875rem;">GET</span>
+              <code style="font-size: 1.1rem; color: #a7f3d0;">/api/movies/:id</code>
+            </div>
+            <p style="color: var(--text-muted);">Returns a specific movie by its ID.</p>
+          </div>
+        </section>
+
+        <section class="glass-panel">
+          <h2>Example Request (Fetch)</h2>
+          <div class="raw-response">
+<pre><code>// Example using query parameter
+fetch('http://localhost:3000/api/movies?api_key=student-key-123')
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+
+// Example using headers
+fetch('http://localhost:3000/api/movies', {
+  headers: {
+    'x-api-key': 'student-key-123'
+  }
+})
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
